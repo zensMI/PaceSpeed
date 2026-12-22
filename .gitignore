@@ -1,0 +1,21 @@
+# Arquivos locais / privados
+ROADMAP.md
+
+# Artefatos de build e validação temporária
+dist/
+.validate-tmp/
+node_modules/
+
+# Logs e ambiente
+*.log
+.env
+.env.*
+!.env.example
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
