@@ -1,0 +1,35 @@
+{
+  "extName": {
+    "message": "PaceSpeed"
+  },
+  "extDescription": {
+    "message": "Define e mantém velocidades inteligentes para elementos <video> e <audio> na web."
+  },
+  "extTitle": {
+    "message": "PaceSpeed — Velocidade de reprodução"
+  },
+  "cmdSpeedUp": {
+    "message": "Aumentar velocidade de reprodução"
+  },
+  "cmdSpeedDown": {
+    "message": "Diminuir velocidade de reprodução"
+  },
+  "cmdSpeedReset": {
+    "message": "Resetar velocidade para 1.0×"
+  },
+  "cmdToggleEnabled": {
+    "message": "Ativar ou pausar o PaceSpeed"
+  },
+  "cmdToggleAB": {
+    "message": "Alternar entre velocidade A/B (1.0× e última favorita)"
+  },
+  "statusSaved": {
+    "message": "Salvo!"
+  },
+  "extensionActive": {
+    "message": "Extensão ativa"
+  },
+  "extensionPaused": {
+    "message": "Extensão pausada"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "extName": {
+    "message": "PaceSpeed"
+  },
+  "extDescription": {
+    "message": "Set and maintain smart playback speeds for <video> and <audio> elements across the web."
+  },
+  "extTitle": {
+    "message": "PaceSpeed — Playback speed"
+  },
+  "cmdSpeedUp": {
+    "message": "Increase playback speed"
+  },
+  "cmdSpeedDown": {
+    "message": "Decrease playback speed"
+  },
+  "cmdSpeedReset": {
+    "message": "Reset speed to 1.0×"
+  },
+  "cmdToggleEnabled": {
+    "message": "Toggle PaceSpeed on/off"
+  },
+  "cmdToggleAB": {
+    "message": "Toggle A/B speed (1.0× and last favorite)"
+  },
+  "statusSaved": {
+    "message": "Saved!"
+  },
+  "extensionActive": {
+    "message": "Extension active"
+  },
+  "extensionPaused": {
+    "message": "Extension paused"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "defaultSpeed": {
+      "title": "Velocidade padrão gerenciada",
+      "description": "Define a velocidade global padrão para todos os vídeos e áudios.",
+      "type": "number"
+    },
+    "enabled": {
+      "title": "Extensão ativa",
+      "description": "Permite ativar ou pausar o PaceSpeed via política corporativa.",
+      "type": "boolean"
+    },
+    "blocklist": {
+      "title": "Domínios bloqueados",
+      "description": "Lista de domínios nos quais o PaceSpeed não atuará.",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
