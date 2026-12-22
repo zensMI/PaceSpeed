@@ -1,84 +1,84 @@
 # PaceSpeed
 
-Extensão de navegador **Manifest V3** com visual **Liquid Glass & Clean** para definir, personalizar e manter velocidades de reprodução para elementos `<video>` e `<audio>` na web — 100% local-first e sem telemetria.
+A **Manifest V3** browser extension with a **Liquid Glass & Clean** design system to set, customize, and maintain playback speeds for `<video>` and `<audio>` elements across the web — 100% local-first with zero telemetry.
 
-## Principais recursos
+## Key Features
 
-- **Controle de velocidade preciso:** faixa padrão de `0.25×` a `4.0×` (ou **Modo Turbo** `0.1×–16.0×`), passo configurável (`0.05×`, `0.10×`, `0.25×`, `0.50×`), até 10 presets editáveis, *Smooth Ramp*, *Hold-to-Boost*, alternância rápida **A/B** e ajuste por scroll (`Alt`/`Shift`/`Ctrl` + Scroll).
-- **Regras inteligentes por contexto:** overrides por domínio (normalização automática de `www.`), `blocklist` / `allowlist`, wildcards (`*.udemy.com`), regras de URL path (`youtube.com/shorts/*`), regex, canais do YouTube, regras por duração (`minSeg-maxSeg=velocidade`), velocidade separada para vídeo/áudio, tela cheia, anúncios, proteção de transmissões ao vivo e modo **Force Lock** para players LMS.
-- **Inteligência de áudio (Web Audio API):** `preservesPitch`, boost de volume até `300%`, normalizador/compressor, clareza vocal (EQ), filtro passa-alta, auto-mute acima de limite e **Silence Skipper** (acelera trechos silenciosos).
-- **IA Local opcional (desligada por padrão):** suporte a `Ollama`, `LM Studio`, servidor OpenAI-compatible local ou heurística local de legendas/WPM (`localhost` / `127.0.0.1` / `.local`). Nenhum dado é enviado para a nuvem.
-- **Interface Liquid Glass:** popup compacto de `340px` com tema Claro/Escuro/Sistema, paletas de acento, modo compacto, chip de tempo restante/ETA, barra utilitária (`A/B`, `PiP`, `Aba 1.0×`, `Marcar`), **Command Palette (`Ctrl+K`)**, **HUD flutuante on-page** arrastável com snap nos cantos e **Central de Controle** completa em 7 abas.
-- **Produtividade & Privacidade:** atalhos globais (`commands`) e locais, compatibilidade com **Stream Deck**, histórico **Undo/Redo**, estatísticas locais (tempo economizado, Silence Skipper, streak, top domínios, exportação Markdown/CSV), backup JSON, pacotes compartilháveis (`PS1:...`), política corporativa (`managed_schema.json`) e internacionalização (`pt_BR`, `en`, `es`).
+- **Precision Speed Control:** standard range `0.25×` to `4.0×` (or **Turbo Mode** `0.1×–16.0×`), configurable step (`0.05×`, `0.10×`, `0.25×`, `0.50×`), up to 10 customizable presets, *Smooth Ramp*, *Hold-to-Boost*, quick **A/B** toggle, and scroll wheel adjustment (`Alt`/`Shift`/`Ctrl` + Scroll).
+- **Context-Aware Rules:** per-domain overrides (automatic `www.` normalization), `blocklist` / `allowlist`, wildcards (`*.udemy.com`), URL path rules (`youtube.com/shorts/*`), regex, YouTube channels, duration rules (`minSec-maxSec=speed`), separate `<video>` / `<audio>` defaults, fullscreen, ads, live stream protection, and **Force Lock** mode for LMS players.
+- **Audio Intelligence (Web Audio API):** `preservesPitch`, volume boost up to `300%`, normalizer/compressor, vocal clarity EQ, high-pass filter, auto-mute above threshold, and **Silence Skipper** (speeds up silent segments automatically).
+- **Optional Local AI (off by default):** supports `Ollama`, `LM Studio`, local OpenAI-compatible servers, or local caption/WPM heuristics (`localhost` / `127.0.0.1` / `.local` only). No data is sent to the cloud.
+- **Liquid Glass UI:** compact `340px` popup with Light/Dark/System theme, accent palettes, compact mode, live remaining time / ETA chip, utility strip (`A/B`, `PiP`, `Tab 1.0×`, `Bookmark`), **Command Palette (`Ctrl+K`)**, draggable on-page **HUD** with corner snap, and a full 7-tab **Control Center**.
+- **Productivity & Privacy:** global (`commands`) and single-key shortcuts, **Stream Deck** ready, **Undo/Redo** history, local stats (time saved, Silence Skipper, streak, top domains, Markdown/CSV export), JSON backup, shareable rule packs (`PS1:...`), enterprise policy schema (`managed_schema.json`), and i18n (`en`, `pt_BR`, `es`).
 
-## Atalhos de teclado
+## Keyboard Shortcuts
 
-| Atalho | Ação |
+| Shortcut | Action |
 |---|---|
-| `Ctrl+Shift+.` | Aumentar velocidade |
-| `Ctrl+Shift+,` | Diminuir velocidade |
-| `Ctrl+Shift+0` | Resetar para `1.0×` |
-| `Alt+Shift+P` | Ativar / Pausar extensão |
-| `Ctrl+K` (no popup) | Abrir Command Palette |
-| `D` / `S` / `R` / `V` / `[` / `]` | Atalhos simples por página (opcional nas Opções) |
+| `Ctrl+Shift+.` | Increase playback speed |
+| `Ctrl+Shift+,` | Decrease playback speed |
+| `Ctrl+Shift+0` | Reset speed to `1.0×` |
+| `Alt+Shift+P` | Toggle PaceSpeed on/off |
+| `Ctrl+K` (in popup) | Open Command Palette |
+| `D` / `S` / `R` / `V` / `[` / `]` | Optional single-key shortcuts (enable in Options) |
 
-Você também pode personalizar os comandos (`speed-up`, `speed-down`, `speed-reset`, `toggle-enabled`, `toggle-ab`) em `chrome://extensions/shortcuts` — inclusive para mapear em dispositivos como **Stream Deck**.
+All commands (`speed-up`, `speed-down`, `speed-reset`, `toggle-enabled`, `toggle-ab`) can be customized at `chrome://extensions/shortcuts` and mapped to hardware controllers like **Stream Deck**.
 
-## Estrutura do projeto
+## Project Structure
 
 ```text
 PaceSpeed/
-├── _locales/              # Traduções (pt_BR, en, es)
-├── background/            # Service worker Manifest V3 (badge, menus, commands, undo/redo)
-├── content/               # Content script + HUD Liquid Glass
-├── docs/                  # Página estática de documentação
-├── icons/                 # Ícones PNG (16, 48, 128)
-├── options/               # Central de Controle (7 abas + onboarding)
-├── popup/                 # Popup Liquid Glass 340px + Command Palette
-├── scripts/               # Empacotamento multi-navegador (.zip)
-├── shared/                # Motor puro universal (browser + service worker + Node)
-├── tests/                 # Testes unitários (node:test)
-├── managed_schema.json    # Schema para políticas gerenciadas
-├── manifest.firefox.json  # Manifest MV3 adaptado para Firefox
-└── manifest.json          # Manifest MV3 (Chrome / Edge / Brave)
+├── _locales/              # Localizations (en, pt_BR, es)
+├── background/            # Manifest V3 service worker (badge, menus, commands, undo/redo)
+├── content/               # Content script + Liquid Glass HUD
+├── docs/                  # Static documentation landing page
+├── icons/                 # PNG icons (16, 48, 128)
+├── options/               # Control Center (7 tabs + onboarding)
+├── popup/                 # 340px Liquid Glass popup + Command Palette
+├── scripts/               # Multi-browser packaging (.zip)
+├── shared/                # Universal pure engine (browser + service worker + Node)
+├── tests/                 # Unit tests (node:test)
+├── managed_schema.json    # Enterprise policy schema
+├── manifest.firefox.json  # Firefox MV3 manifest
+└── manifest.json          # Chrome / Edge / Brave MV3 manifest
 ```
 
-## Instalação local
+## Local Installation
 
 ### Chrome / Edge / Brave
-1. Abra `chrome://extensions` (ou `edge://extensions`).
-2. Ative o **Modo do desenvolvedor**.
-3. Clique em **Carregar sem compactação** e selecione a pasta raiz do projeto.
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the project root folder.
 
 ### Firefox
-1. Abra `about:debugging#/runtime/this-firefox`.
-2. Gere o pacote com `bash scripts/build-stores.sh`.
-3. Carregue `dist/pacespeed-firefox-v2.0.0.zip` como extensão temporária.
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Build packages with `bash scripts/build-stores.sh`.
+3. Load `dist/pacespeed-firefox-v2.0.0.zip` as a temporary add-on.
 
-## Testes e build
+## Tests & Build
 
 ```bash
-# Validar sintaxe dos scripts
+# Validate JS syntax
 node --check shared/engine.js background/service-worker.js content/content.js popup/popup.js options/options.js
 
-# Executar testes unitários
+# Run unit tests
 node --test tests/engine.test.js
 
-# Gerar pacotes .zip para Chrome/Edge/Brave e Firefox
+# Build Chrome/Edge/Brave & Firefox .zip packages
 bash scripts/build-stores.sh
 ```
 
-## IA Local opcional
+## Optional Local AI
 
-Por padrão, o recurso de IA local vem **desligado**. Para ativar:
-1. Abra as **Opções → Áudio → IA Local (Opcional)**.
-2. Escolha `Ollama`, `LM Studio`, `OpenAI-compatible local` ou `Heurística local (legendas/WPM)`.
-3. Configure apenas um endereço local (`localhost`, `127.0.0.1` ou `.local`), defina a meta de WPM e clique em **Testar conexão local**.
+Local AI is **disabled by default**. To enable it:
+1. Open **Options → Audio → Local AI (Optional)**.
+2. Choose `Ollama`, `LM Studio`, `OpenAI-compatible local`, or `Local heuristic (captions/WPM)`.
+3. Enter a local endpoint only (`localhost`, `127.0.0.1`, or `.local`), set your target WPM, and click **Test local connection**.
 
-## Privacidade
+## Privacy
 
-O PaceSpeed é **100% local-first** e não coleta telemetria. Nenhuma URL, áudio, vídeo ou estatística sai do seu dispositivo. Os dados são armazenados localmente em `chrome.storage.sync` e `chrome.storage.local`.
+PaceSpeed is **100% local-first** with zero telemetry. No URLs, audio, video, or usage statistics ever leave your device. All settings are stored locally via `chrome.storage.sync` and `chrome.storage.local`.
 
-## Licença
+## License
 
-Distribuído sob a licença [MIT](LICENSE).
+Licensed under the [MIT License](LICENSE).

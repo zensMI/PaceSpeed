@@ -2,18 +2,18 @@
   "type": "object",
   "properties": {
     "defaultSpeed": {
-      "title": "Velocidade padrão gerenciada",
-      "description": "Define a velocidade global padrão para todos os vídeos e áudios.",
+      "title": "Managed default speed",
+      "description": "Sets the global default playback speed for all video and audio elements.",
       "type": "number"
     },
     "enabled": {
-      "title": "Extensão ativa",
-      "description": "Permite ativar ou pausar o PaceSpeed via política corporativa.",
+      "title": "Extension enabled",
+      "description": "Allows enabling or pausing PaceSpeed via enterprise policy.",
       "type": "boolean"
     },
     "blocklist": {
-      "title": "Domínios bloqueados",
-      "description": "Lista de domínios nos quais o PaceSpeed não atuará.",
+      "title": "Blocked domains",
+      "description": "List of domains where PaceSpeed will not apply playback speed rules.",
       "type": "array",
       "items": { "type": "string" }
     }
