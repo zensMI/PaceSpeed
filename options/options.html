@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaceSpeed — Configurações, Regras & Estatísticas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="ps-ambient-canvas">
+  <header class="opt-topbar">
+    <div class="opt-brand">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="opt-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="55%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#opt-grad)"/>
+        <path d="M17.5 22.5L29 32L17.5 41.5" stroke="#ffffff" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M33.5 20.5L47 32L33.5 43.5" stroke="#ffffff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>PaceSpeed</h1>
+        <p>Central de Controle · v2.0</p>
+      </div>
+    </div>
+    <nav class="opt-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="general">Geral</button>
+      <button type="button" class="tab-btn" data-tab="audio">Áudio</button>
+      <button type="button" class="tab-btn" data-tab="rules">Regras</button>
+      <button type="button" class="tab-btn" data-tab="profiles">Perfis</button>
+      <button type="button" class="tab-btn" data-tab="stats">Estatísticas</button>
+      <button type="button" class="tab-btn" data-tab="shortcuts">Atalhos</button>
+      <button type="button" class="tab-btn" data-tab="backup">Backup &amp; Privacidade</button>
+    </nav>
+    <div class="opt-toast" id="opt-toast" role="status" aria-live="polite"></div>
+  </header>
+
+  <main class="opt-main">
+    <!-- TAB: GERAL -->
+    <section class="tab-panel active" id="tab-general">
+      <div class="grid-2">
+        <div class="glass-card">
+          <h2>Velocidade &amp; Precisão</h2>
+          <div class="field-row">
+            <label for="opt-default-speed">Velocidade padrão</label>
+            <input type="number" id="opt-default-speed" step="0.05" min="0.1" max="16">
+          </div>
+          <div class="field-row">
+            <label for="opt-step">Passo do slider e atalhos</label>
+            <select id="opt-step">
+              <option value="0.05">0.05×</option>
+              <option value="0.1">0.10×</option>
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.50×</option>
+            </select>
+          </div>
+          <label class="check-row"><input type="checkbox" id="opt-turbo"> <span>Modo Turbo (destrava 0.1× até 16.0×)</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-smooth-ramp"> <span>Rampa suave (Smooth Ramp)</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-hold-boost"> <span>Hold-to-Boost (segurar tecla)</span></label>
+          <div class="field-row">
+            <label for="opt-hold-key">Tecla / Velocidade Boost</label>
+            <div class="inline-pair">
+              <input type="text" id="opt-hold-key" maxlength="1" class="w-xs">
+              <input type="number" id="opt-hold-speed" step="0.25" min="1" max="16" class="w-sm">
+            </div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="opt-wheel"> <span>Ajustar velocidade com Alt/Shift/Ctrl + Scroll</span></label>
+          <div class="field-row">
+            <label for="opt-video-speed">Padrão separado: Vídeo (opcional)</label>
+            <input type="number" id="opt-video-speed" step="0.05" placeholder="Global">
+          </div>
+          <div class="field-row">
+            <label for="opt-audio-speed">Padrão separado: Áudio (opcional)</label>
+            <input type="number" id="opt-audio-speed" step="0.05" placeholder="Global">
+          </div>
+          <div class="field-row">
+            <label for="opt-presets">Presets rápidos (vírgula, máx 10)</label>
+            <input type="text" id="opt-presets" placeholder="0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4">
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h2>Aparência Liquid Glass &amp; HUD</h2>
+          <div class="field-row">
+            <label for="opt-theme">Tema</label>
+            <select id="opt-theme">
+              <option value="light">Claro</option>
+              <option value="dark">Escuro</option>
+              <option value="system">Sistema</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="opt-accent">Cor de acento</label>
+            <select id="opt-accent">
+              <option value="blue">Azul óptico</option>
+              <option value="indigo">Índigo</option>
+              <option value="emerald">Esmeralda</option>
+              <option value="purple">Roxo</option>
+              <option value="slate">Grafite</option>
+            </select>
+          </div>
+          <label class="check-row"><input type="checkbox" id="opt-compact"> <span>Modo compacto do popup</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-badge"> <span>Badge dinâmico no ícone da extensão</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-toast-enabled"> <span>Mostrar toast ao usar atalhos</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-hud"> <span>HUD flutuante on-page (arrastável)</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-hud-autohide"> <span>Auto-hide discreto no HUD</span></label>
+          <div class="field-row">
+            <label for="opt-hud-opacity">Opacidade do HUD</label>
+            <input type="range" id="opt-hud-opacity" min="0.25" max="1" step="0.05">
+          </div>
+          <div class="field-row">
+            <label for="opt-hud-pos">Posição inicial do HUD</label>
+            <select id="opt-hud-pos">
+              <option value="top-left">Superior esquerdo</option>
+              <option value="top-right">Superior direito</option>
+              <option value="bottom-left">Inferior esquerdo</option>
+              <option value="bottom-right">Inferior direito</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="opt-locale">Idioma preferido</label>
+            <select id="opt-locale">
+              <option value="auto">Automático (navegador)</option>
+              <option value="pt_BR">Português (BR)</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="actions-bar">
+        <button type="button" class="btn-primary" id="btn-save-general">Salvar alterações</button>
+      </div>
+    </section>
+
+    <!-- TAB: ÁUDIO -->
+    <section class="tab-panel" id="tab-audio">
+      <div class="grid-2">
+        <div class="glass-card">
+          <h2>Qualidade Sonora (Web Audio API)</h2>
+          <label class="check-row"><input type="checkbox" id="opt-pitch"> <span>Preservar tom natural da voz (<code>preservesPitch</code>)</span></label>
+          <div class="field-row">
+            <label for="opt-vol-boost">Boost de volume (<span id="opt-vol-label">100%</span>)</label>
+            <input type="range" id="opt-vol-boost" min="100" max="300" step="10">
+          </div>
+          <label class="check-row"><input type="checkbox" id="opt-normalizer"> <span>Normalizador / Compressor de áudio</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-vocal"> <span>Clareza de fala (Vocal Clarity EQ)</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-highpass"> <span>Filtro passa-alta (reduz ruído grave)</span></label>
+          <div class="field-row">
+            <label for="opt-automute">Auto-mute acima de (0 = desligado)</label>
+            <input type="number" id="opt-automute" min="0" max="16" step="0.5">
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h2>Silence Skipper (Pular Silêncios)</h2>
+          <label class="check-row"><input type="checkbox" id="opt-ss-enabled"> <span>Ativar aceleração automática em trechos silenciosos</span></label>
+          <div class="field-row">
+            <label for="opt-ss-speed">Velocidade no silêncio</label>
+            <input type="number" id="opt-ss-speed" min="1.5" max="16" step="0.25">
+          </div>
+          <div class="field-row">
+            <label for="opt-ss-db">Limiar de silêncio (dB)</label>
+            <input type="number" id="opt-ss-db" min="-70" max="-15" step="1">
+          </div>
+          <div class="field-row">
+            <label for="opt-ss-ms">Duração mínima (ms)</label>
+            <input type="number" id="opt-ss-ms" min="150" max="3000" step="50">
+          </div>
+          <p class="muted-note">Nota: players cross-origin sem cabeçalhos CORS podem impedir a análise Web Audio; nesses casos o PaceSpeed continua aplicando a velocidade normalmente.</p>
+        </div>
+      </div>
+      <div class="glass-card mt-4">
+        <h2>IA Local (Opcional — Desligada por padrão)</h2>
+        <p class="muted-note">Para usar velocidade adaptativa por densidade de fala (WPM), configure um servidor local (Ollama, LM Studio, OpenAI-compatible) ou use a heurística local de legendas. Nenhum dado vai para a nuvem.</p>
+        <label class="check-row"><input type="checkbox" id="opt-ai-enabled"> <span>Ativar IA Local / WPM adaptativo</span></label>
+        <div class="grid-2">
+          <div>
+            <div class="field-row">
+              <label for="opt-ai-provider">Provedor local</label>
+              <select id="opt-ai-provider">
+                <option value="ollama">Ollama (localhost:11434)</option>
+                <option value="lmstudio">LM Studio (localhost:1234)</option>
+                <option value="openai-compatible">OpenAI-compatible local</option>
+                <option value="heuristic">Heurística local (legendas/WPM)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="opt-ai-endpoint">Endpoint local</label>
+              <input type="text" id="opt-ai-endpoint" placeholder="http://localhost:11434">
+            </div>
+            <div class="field-row">
+              <label for="opt-ai-model">Modelo local</label>
+              <input type="text" id="opt-ai-model" placeholder="llama3.2:1b">
+            </div>
+          </div>
+          <div>
+            <div class="field-row">
+              <label for="opt-ai-apikey">API Key (opcional)</label>
+              <input type="text" id="opt-ai-apikey" placeholder="Não necessária no Ollama">
+            </div>
+            <div class="field-row">
+              <label for="opt-ai-wpm">Meta de WPM</label>
+              <input type="number" id="opt-ai-wpm" min="80" max="400" step="5">
+            </div>
+            <div class="field-row">
+              <label for="opt-ai-min">Faixa adaptativa (mín / máx)</label>
+              <div class="inline-pair">
+                <input type="number" id="opt-ai-min" min="0.25" max="4" step="0.05" class="w-sm">
+                <input type="number" id="opt-ai-max" min="0.5" max="16" step="0.05" class="w-sm">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="inline-pair">
+          <button type="button" class="btn-ghost" id="btn-test-local-ai">Testar conexão local</button>
+          <span class="muted-note" id="opt-ai-status"></span>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn-primary" id="btn-save-audio">Salvar áudio</button>
+      </div>
+    </section>
+
+    <!-- TAB: REGRAS -->
+    <section class="tab-panel" id="tab-rules">
+      <div class="grid-2">
+        <div class="glass-card">
+          <h2>Overrides por Domínio</h2>
+          <div class="field-row">
+            <input type="text" id="opt-override-search" placeholder="Buscar domínio...">
+            <button type="button" class="btn-ghost" id="btn-clear-all-overrides">Limpar todos</button>
+          </div>
+          <div id="opt-overrides-list" class="item-list"></div>
+          <div class="inline-pair mt-2">
+            <input type="text" id="opt-new-ov-domain" placeholder="ex: youtube.com">
+            <input type="number" id="opt-new-ov-speed" step="0.05" placeholder="1.75" class="w-sm">
+            <button type="button" class="btn-primary" id="btn-add-override">Adicionar</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h2>Blocklist, Allowlist &amp; Compatibilidade</h2>
+          <div class="field-row">
+            <label for="opt-rule-mode">Modo de lista</label>
+            <select id="opt-rule-mode">
+              <option value="blocklist">Blocklist (bloquear listados)</option>
+              <option value="allowlist">Allowlist (apenas listados)</option>
+            </select>
+          </div>
+          <label class="field-label" for="opt-blocklist">Blocklist (1 domínio/wildcard por linha)</label>
+          <textarea id="opt-blocklist" rows="3" placeholder="music.youtube.com&#10;*.spotify.com"></textarea>
+          <label class="field-label" for="opt-allowlist">Allowlist (1 domínio/wildcard por linha)</label>
+          <textarea id="opt-allowlist" rows="2" placeholder="youtube.com&#10;*.udemy.com"></textarea>
+          <label class="field-label" for="opt-forcelock">Force Lock sites (reaplica em players agressivos)</label>
+          <textarea id="opt-forcelock" rows="2" placeholder="hotmart.com&#10;coursera.org"></textarea>
+          <label class="check-row"><input type="checkbox" id="opt-lms"> <span>Ativar compatibilidade LMS (Hotmart, Kiwify, Udemy, Coursera, Alura, Notion, Drive)</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-skip-live"> <span>Manter 1.0× em transmissões ao vivo (LIVE)</span></label>
+          <div class="field-row">
+            <label for="opt-fs-speed">Velocidade em Tela Cheia (opcional)</label>
+            <input type="number" id="opt-fs-speed" step="0.05" placeholder="Padrão">
+          </div>
+          <div class="field-row">
+            <label for="opt-ad-speed">Velocidade em Anúncios (opcional)</label>
+            <input type="number" id="opt-ad-speed" step="0.25" placeholder="Padrão">
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card mt-4">
+        <h2>Regras Avançadas (Wildcard, URL Path, Regex, Canal YouTube &amp; Duração)</h2>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="opt-wildcards">Wildcards (<code>*.dominio.com=1.75</code> por linha)</label>
+            <textarea id="opt-wildcards" rows="3" placeholder="*.udemy.com=1.75"></textarea>
+            <label class="field-label" for="opt-paths">URL Path (<code>youtube.com/shorts/*=1.0</code> por linha)</label>
+            <textarea id="opt-paths" rows="3" placeholder="youtube.com/shorts/*=1.0"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="opt-regex">Regex (<code>regex=1.5</code> por linha)</label>
+            <textarea id="opt-regex" rows="3" placeholder="/aula-\d+=1.75"></textarea>
+            <label class="field-label" for="opt-channels">Canais YouTube (<code>canal=2.0</code> por linha)</label>
+            <textarea id="opt-channels" rows="3" placeholder="Curso em Vídeo=2.0"></textarea>
+          </div>
+        </div>
+        <label class="field-label" for="opt-duration-rules">Duração do vídeo (<code>minSeg-maxSeg=velocidade</code> por linha; deixe <code>maxSeg</code> vazio para aberto)</label>
+        <textarea id="opt-duration-rules" rows="3" placeholder="0-180=1.0&#10;180-1200=1.5&#10;1200-=2.0"></textarea>
+      </div>
+      <div class="actions-bar">
+        <button type="button" class="btn-primary" id="btn-save-rules">Salvar regras</button>
+      </div>
+    </section>
+
+    <!-- TAB: PERFIS -->
+    <section class="tab-panel" id="tab-profiles">
+      <div class="grid-2">
+        <div class="glass-card">
+          <h2>Perfis Disponíveis</h2>
+          <div id="opt-profiles-list" class="item-list"></div>
+          <h3 class="mt-4">Criar novo perfil</h3>
+          <div class="inline-pair">
+            <input type="text" id="opt-prof-name" placeholder="Nome (ex: Revisão)">
+            <input type="number" id="opt-prof-speed" step="0.25" value="2.0" class="w-sm">
+            <button type="button" class="btn-primary" id="btn-add-profile">Criar</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h2>Automação &amp; Marcadores</h2>
+          <label class="check-row"><input type="checkbox" id="opt-autopause"> <span>Pausar mídia automaticamente ao trocar de aba</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-resume"> <span>Retomar reprodução de onde parou (&gt; 2 min)</span></label>
+          <h3 class="mt-4">Agendamento</h3>
+          <div class="inline-pair">
+            <select id="opt-sched-profile"></select>
+            <input type="time" id="opt-sched-start" value="08:00">
+            <input type="time" id="opt-sched-end" value="18:00">
+            <button type="button" class="btn-primary" id="btn-add-schedule">Agendar</button>
+          </div>
+          <div id="opt-schedules-list" class="item-list mt-2"></div>
+          <h3 class="mt-4">Marcadores (Bookmarks)</h3>
+          <div id="opt-bookmarks-list" class="item-list"></div>
+        </div>
+      </div>
+      <div class="actions-bar">
+        <button type="button" class="btn-primary" id="btn-save-automation">Salvar automação</button>
+      </div>
+    </section>
+
+    <!-- TAB: ESTATÍSTICAS -->
+    <section class="tab-panel" id="tab-stats">
+      <div class="kpi-grid">
+        <div class="glass-card kpi"><span class="kpi-label">Total economizado</span><strong id="kpi-total">0s</strong></div>
+        <div class="glass-card kpi"><span class="kpi-label">Hoje</span><strong id="kpi-today">0s</strong></div>
+        <div class="glass-card kpi"><span class="kpi-label">Silence Skipper</span><strong id="kpi-silence">0s</strong></div>
+        <div class="glass-card kpi"><span class="kpi-label">Sequência (Streak)</span><strong id="kpi-streak">0 dias</strong></div>
+      </div>
+      <div class="grid-2 mt-4">
+        <div class="glass-card">
+          <h2>Últimos 7 dias</h2>
+          <div id="stats-chart" class="chart-box"></div>
+        </div>
+        <div class="glass-card">
+          <h2>Top Domínios</h2>
+          <div id="stats-top-domains" class="item-list"></div>
+        </div>
+      </div>
+      <div class="actions-bar">
+        <button type="button" class="btn-ghost" id="btn-export-md">Exportar Markdown</button>
+        <button type="button" class="btn-ghost" id="btn-export-csv">Exportar CSV</button>
+        <button type="button" class="btn-danger" id="btn-reset-stats">Zerar estatísticas</button>
+      </div>
+    </section>
+
+    <!-- TAB: ATALHOS -->
+    <section class="tab-panel" id="tab-shortcuts">
+      <div class="grid-2">
+        <div class="glass-card">
+          <h2>Atalhos Globais &amp; Locais</h2>
+          <ul class="shortcut-list">
+            <li><kbd>Ctrl+Shift+.</kbd> <span>Aumentar velocidade</span></li>
+            <li><kbd>Ctrl+Shift+,</kbd> <span>Diminuir velocidade</span></li>
+            <li><kbd>Ctrl+Shift+0</kbd> <span>Resetar para 1.0×</span></li>
+            <li><kbd>Alt+Shift+P</kbd> <span>Ativar / Pausar extensão</span></li>
+            <li><kbd>Ctrl+K</kbd> <span>Command Palette no popup</span></li>
+          </ul>
+          <label class="check-row mt-2"><input type="checkbox" id="opt-single-key"> <span>Atalhos simples por página (<code>D</code> +, <code>S</code> −, <code>R</code> reset, <code>V</code> HUD, <code>[</code>/<code>]</code> pular)</span></label>
+          <div class="field-row">
+            <label for="opt-skip-sec">Segundos para pular ([ / ])</label>
+            <input type="number" id="opt-skip-sec" min="1" max="120" value="10">
+          </div>
+          <div class="inline-pair mt-2">
+            <button type="button" class="btn-primary" id="btn-save-shortcuts">Salvar</button>
+            <button type="button" class="btn-ghost" id="btn-undo">Desfazer (Undo)</button>
+            <button type="button" class="btn-ghost" id="btn-redo">Refazer (Redo)</button>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h2>Diagnóstico &amp; Stream Deck</h2>
+          <p class="muted-note" id="opt-quota-info">Calculando uso de armazenamento...</p>
+          <button type="button" class="btn-ghost" id="btn-clean-orphans">Limpar overrides órfãos/inválidos</button>
+          <h3 class="mt-4">Stream Deck &amp; Controladores Externos</h3>
+          <p class="muted-note">Mapeie teclas no Stream Deck / macro pad diretamente aos comandos em <code>chrome://extensions/shortcuts</code>: <code>speed-up</code>, <code>speed-down</code>, <code>speed-reset</code>, <code>toggle-enabled</code> e <code>toggle-ab</code>.</p>
+          <button type="button" class="btn-ghost" id="btn-copy-shortcuts-url">Copiar URL de atalhos do Chrome</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: BACKUP & PRIVACIDADE -->
+    <section class="tab-panel" id="tab-backup">
+      <div class="grid-2">
+        <div class="glass-card">
+          <h2>Backup &amp; Pacote Compartilhável</h2>
+          <div class="inline-pair">
+            <button type="button" class="btn-primary" id="btn-export-json">Exportar JSON</button>
+            <button type="button" class="btn-ghost" id="btn-import-json-trigger">Importar JSON</button>
+            <input type="file" id="opt-import-file" accept=".json" hidden>
+          </div>
+          <h3 class="mt-4">Código de Pacote de Regras (PS1:...)</h3>
+          <textarea id="opt-rulepack" rows="3" placeholder="Cole aqui um código PS1:... ou gere o seu"></textarea>
+          <div class="inline-pair mt-2">
+            <button type="button" class="btn-ghost" id="btn-gen-pack">Gerar código</button>
+            <button type="button" class="btn-primary" id="btn-apply-pack">Aplicar código</button>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h2>Privacidade, Segurança &amp; Reset</h2>
+          <p class="muted-note"><strong>Zero telemetria:</strong> nenhum dado de navegação sai do seu dispositivo. Tudo fica em <code>chrome.storage</code> local/sync.</p>
+          <label class="check-row"><input type="checkbox" id="opt-incognito"> <span>Persistir alterações feitas em modo anônimo</span></label>
+          <label class="check-row"><input type="checkbox" id="opt-companion"> <span>Ativar Companion API (<code>postMessage</code>)</span></label>
+          <div class="inline-pair mt-4">
+            <button type="button" class="btn-ghost" id="btn-show-onboarding">Rever Onboarding</button>
+            <button type="button" class="btn-danger" id="btn-factory-reset">Restaurar padrões de fábrica</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ONBOARDING MODAL (#95) -->
+  <div class="modal-backdrop" id="onboarding-modal" hidden>
+    <div class="glass-card modal-box">
+      <h2>Bem-vindo ao PaceSpeed v2.0</h2>
+      <ol class="onboarding-steps">
+        <li><strong>Slider &amp; Presets:</strong> controle de <code>0.25×</code> a <code>4.0×</code> (ou até <code>16.0×</code> no modo Turbo).</li>
+        <li><strong>Regras por Site:</strong> defina overrides, blocklist, wildcards, canais YouTube e compatibilidade LMS.</li>
+        <li><strong>Áudio &amp; Produtividade:</strong> Silence Skipper, Boost de volume, HUD flutuante e Command Palette (<code>Ctrl+K</code>).</li>
+      </ol>
+      <button type="button" class="btn-primary" id="btn-close-onboarding">Começar a usar</button>
+    </div>
+  </div>
+
+  <script src="../shared/engine.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

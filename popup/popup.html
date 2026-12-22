@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaceSpeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="ps-ambient-canvas">
+  <section class="popup-container liquid" aria-label="Popup PaceSpeed Liquid Glass">
+    <!-- 01. Cabeçalho: marca PaceLogo + ações rápidas + velocidade efetiva -->
+    <header class="popup-header">
+      <div class="header-brand">
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ps-logo-grad-32" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="55%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="ps-logo-shine-32" x1="32" y1="4" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ps-logo-grad-32)"/>
+          <rect x="3" y="3" width="58" height="58" rx="15" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5"/>
+          <rect x="5" y="4" width="54" height="28" rx="13" fill="url(#ps-logo-shine-32)"/>
+          <path d="M17.5 22.5L29 32L17.5 41.5" stroke="#ffffff" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M33.5 20.5L47 32L33.5 43.5" stroke="#ffffff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>PaceSpeed</h1>
+          <p class="subtitle">Velocidade de reprodução</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <output class="effective-speed" id="effective-speed" title="Velocidade efetiva nesta aba">1.00×</output>
+        <button type="button" class="icon-btn" id="btn-theme" title="Alternar tema (Claro / Escuro)" aria-label="Alternar tema">
+          <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-palette" title="Command Palette (Ctrl + K)" aria-label="Abrir Command Palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-options" title="Configurações, Regras & Estatísticas" aria-label="Abrir configurações">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 02. Toggle global em cartão translúcido -->
+    <div class="toggle-row" id="toggle-row">
+      <label class="toggle-label" id="toggle-label" for="enabled">Extensão ativa</label>
+      <div class="toggle-right">
+        <span class="eta-chip" id="eta-chip" hidden></span>
+        <button type="button" role="switch" aria-checked="true" aria-label="Ativar ou desativar PaceSpeed globalmente" class="switch" id="enabled">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 03. Velocidade padrão (slider ps-range com ticks clicáveis) -->
+    <div class="speed-control">
+      <div class="row">
+        <label for="speed">Velocidade padrão</label>
+        <output class="speed-value" id="speed-value" for="speed">1.00×</output>
+      </div>
+      <input type="range" class="ps-range" id="speed" min="0.25" max="4.0" step="0.25" value="1.0" aria-label="Velocidade padrão">
+      <div class="range-ticks" id="range-ticks">
+        <button type="button" data-tick="0.25">0.25×</button>
+        <button type="button" data-tick="2.0">2.0×</button>
+        <button type="button" data-tick="4.0">4.0×</button>
+      </div>
+    </div>
+
+    <!-- 04. Ajuste rápido (presets dinâmicos) -->
+    <div class="quick-presets" id="quick-presets" role="group" aria-label="Ajuste rápido de velocidade"></div>
+
+    <!-- 04b. Barra rápida de utilitários (A/B, PiP, Aba 1.0×, Bookmark) -->
+    <div class="utility-strip" id="utility-strip">
+      <button type="button" class="util-btn" id="btn-ab" title="Alternar A/B (1.0× ↔ última favorita)">A/B</button>
+      <button type="button" class="util-btn" id="btn-pip" title="Picture-in-Picture">PiP</button>
+      <button type="button" class="util-btn" id="btn-tab-reset" title="Resetar apenas esta aba para 1.0×">Aba 1.0×</button>
+      <button type="button" class="util-btn" id="btn-bookmark" title="Salvar marcador de tempo">Marcar</button>
+    </div>
+
+    <!-- 05. Substituição por site (override com chip de domínio) -->
+    <div class="site-override" id="site-override">
+      <div class="override-header">
+        <label for="site-speed">Substituição por site</label>
+        <span class="domain-chip" id="domain-chip">
+          <span class="domain-icon" id="domain-icon" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </span>
+          <span class="domain-text" id="current-domain">Aba atual</span>
+        </span>
+      </div>
+      <p class="override-restricted-msg" id="override-restricted-msg" hidden></p>
+      <div class="override-inputs" id="override-inputs">
+        <input type="number" id="site-speed" min="0.25" max="4.0" step="0.05" placeholder="1.75" aria-label="Velocidade específica para este site">
+        <button type="button" id="set-site-override">Definir</button>
+        <button type="button" id="clear-site-override">Limpar</button>
+      </div>
+      <p class="override-hint" id="override-hint" hidden>Override ativo em <span class="hint-domain" id="hint-domain"></span>: <span id="hint-value"></span>. Alterar o padrão global limpa este override.</p>
+    </div>
+
+    <!-- 06. Status com ícone e tom -->
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <!-- 07. Rodapé: atalhos + reset -->
+    <footer class="popup-footer">
+      <div class="shortcuts">
+        <span>Atalhos:</span>
+        <kbd>Ctrl+Shift+&gt;</kbd>
+        <kbd>Ctrl+K</kbd>
+      </div>
+      <button type="button" class="reset-shortcut" id="reset-shortcut" title="Resetar velocidade para 1.0×">
+        <span class="reset-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </span>
+        <span>1.0×</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- Command Palette (Ctrl + K) (#38) -->
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette-dialog" role="dialog" aria-label="Command Palette">
+      <input type="text" id="palette-input" placeholder="Buscar perfil, velocidade ou ação…" autocomplete="off">
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <script src="../shared/engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
