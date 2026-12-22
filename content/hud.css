@@ -1,0 +1,125 @@
+/* PaceSpeed — On-page Liquid Glass HUD & Shortcut Toast */
+
+.ps-hud-root {
+  position: fixed;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 14px 36px -12px rgba(15, 23, 42, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: #0f172a;
+  user-select: none;
+  cursor: grab;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.ps-hud-root:active {
+  cursor: grabbing;
+}
+
+.ps-hud-root.ps-hud-dark {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ps-hud-root.ps-hud-autohide {
+  opacity: 0.22;
+}
+
+.ps-hud-root.ps-hud-autohide:hover {
+  opacity: 1 !important;
+}
+
+.ps-hud-speed {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 12px;
+  color: #2563eb;
+  min-width: 40px;
+  text-align: center;
+}
+
+.ps-hud-root.ps-hud-dark .ps-hud-speed {
+  color: #60a5fa;
+}
+
+.ps-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms, color 150ms;
+}
+
+.ps-hud-root.ps-hud-dark .ps-hud-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ps-hud-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.ps-hud-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  background: rgba(22, 163, 74, 0.14);
+  color: #16a34a;
+  font-weight: 600;
+}
+
+/* Shortcut Toast (#28) */
+.ps-shortcut-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  z-index: 2147483647;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.ps-shortcut-toast.ps-toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
